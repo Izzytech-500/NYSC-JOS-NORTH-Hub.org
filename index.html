@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYSC Hub Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nysc-green: #4CAF50;
+            --nysc-dark-green: #2E7D32;
+            --nysc-white: #F5F5F5;
+            --nysc-black: #212121;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--nysc-green), var(--nysc-dark-green));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 5px;
+        }
+        
+        .hero-section {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200" viewBox="0 0 2000 200"><rect fill="%234CAF50" width="2000" height="200"/><path fill="%232E7D32" d="M0 0L2000 200H0V0Z"/></svg>') no-repeat;
+            background-size: cover;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--nysc-dark-green);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--nysc-green);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .executive-card .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        
+        .event-card .card-img-top {
+            height: 160px;
+            object-fit: cover;
+        }
+        
+        .resource-card {
+            height: 100%;
+        }
+        
+        .badge-nysc {
+            background-color: var(--nysc-green);
+            color: white;
+        }
+        
+        .btn-nysc {
+            background-color: var(--nysc-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-nysc:hover {
+            background-color: var(--nysc-dark-green);
+            color: white;
+        }
+        
+        .admin-panel {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tab-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .stats-card h2 {
+            font-size: 2rem;
+            margin-bottom: 0;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--nysc-dark-green), var(--nysc-green));
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-flag me-2"></i>NYSC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="home"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="executives"><i class="fas fa-users me-1"></i> Executives</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="events"><i class="fas fa-calendar-alt me-1"></i> Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="resources"><i class="fas fa-book me-1"></i> Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="admin"><i class="fas fa-cog me-1"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="content-section active" id="home-section">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold">NYSC Hub Platform Jos-North</h1>
+                <p class="lead">Connecting Corps Members and Managing Resources Efficiently</p>
+                <a href="#" class="btn btn-light btn-lg mt-3">Learn More <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Features Section -->
+            <div class="row my-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-users fa-3x text-nysc-green mb-3"></i>
+                        <h3>Executive Profiles</h3>
+                        <p>Access profiles of all NYSC executives with contact information and roles.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-calendar-alt fa-3x text-nysc-green mb-3"></i>
+                        <h3>Event Management</h3>
+                        <p>Create, manage, and stay updated with all NYSC events and activities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center p-4">
+                        <i class="fas fa-book fa-3x text-nysc-green mb-3"></i>
+                        <h3>Resources</h3>
+                        <p>Access important documents, guidelines, and resources for corps members.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events Preview -->
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="Image/5585688.jpg" class="card-img-top" alt="Event">
+                        <div class="card-body">
+                            <span class="badge badge-nysc mb-2">CDS</span>
+                            <h5 class="card-title">Community Development Service</h5>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>25th Aug, 2025</p>
+                            <a href="#" class="btn btn-nysc">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="Image/WhatsApp Image Orient.jpg" class="card-img-top" alt="Event">
+                        <div class="card-body">
+                            <span class="badge badge-nysc mb-2">Training</span>
+                            <h5 class="card-title">Orientation Course</h5>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>30th Aug, 2025</p>
+                            <a href="#" class="btn btn-nysc">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="Image/corporate-management-strategy-solution-branding-concept.jpg" class="card-img-top" alt="Event">
+                        <div class="card-body">
+                            <span class="badge badge-nysc mb-2">Workshop</span>
+                            <h5 class="card-title">Skills Acquisition Workshop</h5>
+                            <p class="card-text"><i class="fas fa-calendar me-2"></i>5th Sep, 2025</p>
+                            <a href="#" class="btn btn-nysc">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executives Section -->
+    <div class="content-section" id="executives-section">
+        <div class="container py-5">
+            <h2 class="section-title">Executive Profiles</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card executive-card">
+                        <img src="Image/IMG-20250822-WA0032CDS Presido.jpg" class="card-img-top" alt="Executive">
+                        <div class="card-body">
+                            <h5 class="card-title">Joseph Unomieta</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">President</h6>
+                            <p class="card-text">Responsible for overseeing all activities and representing the corps members.</p>
+                            <div class="d-flex justify-content-between">
+                                <a href="#" class="btn btn-nysc btn-sm"><i class="fas fa-envelope me-1"></i> Message</a>
+                                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="fas fa-eye me-1"></i> Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card executive-card">
+                        <img src="Image/WhatsApp Image CDS VP.jpg" class="card-img-top" alt="Executive">
+                        <div class="card-body">
+                            <h5 class="card-title">Glory Essien</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Vice President</h6>
+                            <p class="card-text">Assists the president and coordinates activities between different groups.</p>
+                            <div class="d-flex justify-content-between">
+                                <a href="#" class="btn btn-nysc btn-sm"><i class="fas fa-envelope me-1"></i> Message</a>
+                                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="fas fa-eye me-1"></i> Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card executive-card">
+                        <img src="Image/IMG_20250820_152310_605.jpg" class="card-img-top" alt="Executive">
+                        <div class="card-body">
+                            <h5 class="card-title">Odah Israel Chukwuebuka</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Project Manager</h6>
+                            <p class="card-text">Manages all projects within the executive and project team.</p>
+                            <div class="d-flex justify-content-between">
+                                <a href="#" class="btn btn-nysc btn-sm"><i class="fas fa-envelope me-1"></i> Message</a>
+                                <a href="#" class="btn btn-outline-secondary btn-sm"><i class="fas fa-eye me-1"></i> Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Section -->
+    <div class="content-section" id="events-section">
+        <div class="container py-5">
+            <h2 class="section-title">Events Calendar</h2>
+            <div class="row mb-5">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Upcoming Events</h5>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Event</th>
+                                            <th>Location</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>25/10/2025</td>
+                                            <td>Community Development Service</td>
+                                            <td>Main Auditorium</td>
+                                            <td><a href="#" class="btn btn-nysc btn-sm">Register</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>30/10/2025</td>
+                                            <td>Orientation Course</td>
+                                            <td>Conference Hall</td>
+                                            <td><a href="#" class="btn btn-nysc btn-sm">Register</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>05/11/2025</td>
+                                            <td>Skills Acquisition Workshop</td>
+                                            <td>Skills Lab</td>
+                                            <td><a href="#" class="btn btn-nysc btn-sm">Register</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>12/11/2025</td>
+                                            <td>Health Awareness Program</td>
+                                            <td>Medical Center</td>
+                                            <td><a href="#" class="btn btn-nysc btn-sm">Register</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Create New Event</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label">Event Name</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-nysc w-100">Create Event</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Section -->
+    <div class="content-section" id="resources-section">
+        <div class="container py-5">
+            <h2 class="section-title">Resources</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card resource-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-file-pdf fa-2x text-danger me-3"></i>
+                                <div>
+                                    <h5 class="card-title mb-0">NYSC Guidelines</h5>
+                                    <small class="text-muted">PDF - 2.3MB</small>
+                                </div>
+                            </div>
+                            <p class="card-text">Complete guide to NYSC rules and regulations for corps members.</p>
+                            <a href="#" class="btn btn-nysc"><i class="fas fa-download me-2"></i> Download</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card resource-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-file-word fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="card-title mb-0">Monthly Report Template</h5>
+                                    <small class="text-muted">DOCX - 0.5MB</small>
+                                </div>
+                            </div>
+                            <p class="card-text">Template for submitting monthly reports to your coordinator.</p>
+                            <a href="#" class="btn btn-nysc"><i class="fas fa-download me-2"></i> Download</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card resource-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-file-excel fa-2x text-success me-3"></i>
+                                <div>
+                                    <h5 class="card-title mb-0">CDS Attendance</h5>
+                                    <small class="text-muted">XLSX - 0.8MB</small>
+                                </div>
+                            </div>
+                            <p class="card-text">Attendance sheet for Community Development Service meetings.</p>
+                            <a href="#" class="btn btn-nysc"><i class="fas fa-download me-2"></i> Download</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Upload New Resource</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Resource Title</label>
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">File</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-nysc">Upload Resource</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Section -->
+    <div class="content-section" id="admin-section">
+        <div class="container py-5">
+            <h2 class="section-title">Admin Dashboard</h2>
+            
+            <div class="row mb-5">
+                <div class="col-md-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #4CAF50, #2E7D32);">
+                        <i class="fas fa-users"></i>
+                        <h2>60</h2>
+                        <p>Corps Members</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #2196F3, #0D47A1);">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>12</h2>
+                        <p>Upcoming Events</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #FF9800, #E65100);">
+                        <i class="fas fa-file"></i>
+                        <h2>36</h2>
+                        <p>Resources</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #9C27B0, #4A148C);">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>8</h2>
+                        <p>Completed CDS</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-panel">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#users">User Management</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#events">Event Management</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#resources">Resource Management</a>
+                    </li>
+                </ul>
+                
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="users">
+                        <h4>Manage Users</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Role</th>
+                                        <th>CDS Group</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Joseph Unomieta</td>
+                                        <td>President</td>
+                                        <td>ICT</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Glory Essien</td>
+                                        <td>Vice President</td>
+                                        <td>ICT</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Odah Israel Chukwuebuka</td>
+                                        <td>Project Manager</td>
+                                        <td>ICT</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="events">
+                        <h4>Manage Events</h4>
+                        <p>Here you can create, edit, and delete events.</p>
+                    </div>
+                    <div class="tab-pane fade" id="resources">
+                        <h4>Manage Resources</h4>
+                        <p>Here you can upload, edit, and delete resources.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>NYSC Hub Platform</h5>
+                    <p>A comprehensive platform for managing NYSC activities, resources, and member interactions.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">Executives</a></li>
+                        <li><a href="#" class="text-white">Events</a></li>
+                        <li><a href="#" class="text-white">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> NYSC Secretariat, Jos-North</li>
+                        <li><i class="fas fa-phone me-2"></i> +234 800 123 4567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@nyschub.org</li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-0 mb-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 ICT EXCOS NYSC Hub Platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the targeted section
+                const sectionId = this.getAttribute('data-section') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
